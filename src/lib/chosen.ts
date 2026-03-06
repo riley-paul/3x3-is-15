@@ -1,4 +1,4 @@
-export type Chosen = {
+export type Choice = {
   a: number;
   b: number;
   c: number;
@@ -10,7 +10,7 @@ export type Chosen = {
   i: number;
 };
 
-export const defaultChosen: Chosen = {
+export const defaultChoice: Choice = {
   a: 0,
   b: 0,
   c: 0,
@@ -22,7 +22,7 @@ export const defaultChosen: Chosen = {
   i: 0,
 };
 
-export const isWinningChoice = (chosen: Chosen): boolean => {
+export const isWinningChoice = (chosen: Choice): boolean => {
   const { a, b, c, d, e, f, g, h, i } = chosen;
   return (
     a + b + c === 15 &&

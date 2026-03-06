@@ -1,27 +1,27 @@
 import { create } from "zustand";
-import { type Chosen, defaultChosen } from "./chosen";
+import { type Choice, defaultChoice } from "./chosen";
 import { immer } from "zustand/middleware/immer";
 import { persist } from "zustand/middleware";
 
 interface State {
-  chosen: Chosen;
+  chosen: Choice;
 }
 
 interface Actions {
-  setChoice: (key: keyof Chosen, value: number) => void;
+  setChoice: (key: keyof Choice, value: number) => void;
   reset: () => () => void;
 }
 
 export const useChoiceStore = create<State & Actions>()(
   persist(
     immer((set, get) => ({
-      chosen: defaultChosen,
+      chosen: defaultChoice,
       activeChoice: null,
       setChoice: (key, value) =>
         set((state) => {
           // remove value from other keys
           Object.entries(state.chosen).forEach(([k, v]) => {
-            if (v === value) state.chosen[k as keyof Chosen] = 0;
+            if (v === value) state.chosen[k as keyof Choice] = 0;
           });
 
           state.chosen[key] = value;
@@ -29,7 +29,7 @@ export const useChoiceStore = create<State & Actions>()(
       reset: () => {
         const currentState = get().chosen;
         set((state) => {
-          state.chosen = defaultChosen;
+          state.chosen = defaultChoice;
         });
         return () => {
           set((state) => {
@@ -38,6 +38,6 @@ export const useChoiceStore = create<State & Actions>()(
         };
       },
     })),
-    { name: "choices-store" }
-  )
+    { name: "choices-store" },
+  ),
 );

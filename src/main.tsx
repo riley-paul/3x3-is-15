@@ -11,7 +11,7 @@ import {
 } from "@dnd-kit/core";
 import Footer from "./components/footer";
 import { useChoiceStore } from "./lib/store";
-import { type Chosen, isWinningChoice } from "./lib/chosen";
+import { type Choice, isWinningChoice } from "./lib/chosen";
 import { toast } from "sonner";
 import React from "react";
 import { sendChosen } from "./lib/email";
@@ -23,6 +23,12 @@ function App() {
 
   const sensors = useSensors(mouseSensor, touchSensor, keyboardSensor);
 
+  
+  
+  
+  
+  
+  
   const { setChoice, won, chosen, reset } = useChoiceStore((state) => ({
     setChoice: state.setChoice,
     won: isWinningChoice(state.chosen),
@@ -32,7 +38,7 @@ function App() {
 
   const handleDragEnd = (event: DragEndEvent) => {
     if (!event.over) return;
-    setChoice(event.over.id as keyof Chosen, event.active.id as number);
+    setChoice(event.over.id as keyof Choice, event.active.id as number);
   };
 
   React.useEffect(() => {

@@ -2,12 +2,12 @@ import { cn } from "@/lib/utils";
 import React from "react";
 import { Button, buttonVariants } from "./ui/button";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
-import { type Chosen } from "@/lib/chosen";
+import { type Choice } from "@/lib/chosen";
 import { useChoiceStore } from "@/lib/store";
 import { CSS } from "@dnd-kit/utilities";
 
 interface Props {
-  id: keyof Chosen;
+  id: keyof Choice;
 }
 
 const Pocket: React.FC<Props> = (props) => {
