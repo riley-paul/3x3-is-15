@@ -1,7 +1,7 @@
-import { Chosen } from "./chosen";
+import { type Choice } from "./chosen";
 import emailjs from "@emailjs/browser";
 
-export const sendChosen = (chosen: Chosen) => {
+export const sendChosen = (chosen: Choice) => {
   const serviceId = import.meta.env.VITE_SERVICE_ID;
   const templateId = import.meta.env.VITE_TEMPLATE_ID;
   const publicKey = import.meta.env.VITE_EMAILJS_KEY;

@@ -1,43 +1,45 @@
-import { create } from "zustand";
-import { Chosen, defaultChosen } from "./chosen";
-import { immer } from "zustand/middleware/immer";
-import { persist } from "zustand/middleware";
+import { type Choice, getDefaultChoice, isWinningChoice } from "./chosen";
 
-interface State {
-  chosen: Chosen;
-}
+import { atom } from "jotai";
+import { atomWithStorage } from "jotai/utils";
 
-interface Actions {
-  setChoice: (key: keyof Chosen, value: number) => void;
-  reset: () => () => void;
-}
+export const choiceAtom = atomWithStorage<Choice>(
+  "choice",
+  getDefaultChoice(),
+  undefined,
+  { getOnInit: true },
+);
 
-export const useChoiceStore = create<State & Actions>()(
-  persist(
-    immer((set, get) => ({
-      chosen: defaultChosen,
-      activeChoice: null,
-      setChoice: (key, value) =>
-        set((state) => {
-          // remove value from other keys
-          Object.entries(state.chosen).forEach(([k, v]) => {
-            if (v === value) state.chosen[k as keyof Chosen] = 0;
-          });
+export const wonAtom = atom((get) => {
+  const choice = get(choiceAtom);
+  return isWinningChoice(choice);
+});
 
-          state.chosen[key] = value;
-        }),
-      reset: () => {
-        const currentState = get().chosen;
-        set((state) => {
-          state.chosen = defaultChosen;
-        });
-        return () => {
-          set((state) => {
-            state.chosen = currentState;
-          });
-        };
-      },
-    })),
-    { name: "choices-store" }
-  )
+export const resetChoiceAtom = atom(null, (get, set) => {
+  const currentChoice = get(choiceAtom);
+  const undo = () => {
+    set(choiceAtom, currentChoice);
+  };
+
+  set(choiceAtom, getDefaultChoice());
+  return undo;
+});
+
+export const setChoiceAtom = atom(
+  null,
+  (get, set, { key, value }: { key: keyof Choice; value: number }) => {
+    const currentChoice = get(choiceAtom);
+    const undo = () => {
+      set(choiceAtom, currentChoice);
+    };
+
+    // remove value from other keys
+    Object.entries(currentChoice).forEach(([k, v]) => {
+      if (v === value) currentChoice[k as keyof Choice] = 0;
+    });
+
+    currentChoice[key] = value;
+    set(choiceAtom, { ...currentChoice });
+    return undo;
+  },
 );
