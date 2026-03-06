@@ -1,4 +1,4 @@
-import { Chosen } from "./chosen";
+import { type Chosen } from "./chosen";
 import emailjs from "@emailjs/browser";
 
 export const sendChosen = (chosen: Chosen) => {

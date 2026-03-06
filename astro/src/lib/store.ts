@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { Chosen, defaultChosen } from "./chosen";
+import { type Chosen, defaultChosen } from "./chosen";
 import { immer } from "zustand/middleware/immer";
 import { persist } from "zustand/middleware";
 

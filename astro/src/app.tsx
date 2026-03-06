@@ -2,7 +2,7 @@ import Grid from "./components/grid";
 import Options from "./components/options";
 import {
   DndContext,
-  DragEndEvent,
+  type DragEndEvent,
   KeyboardSensor,
   MouseSensor,
   TouchSensor,
@@ -11,7 +11,7 @@ import {
 } from "@dnd-kit/core";
 import Footer from "./components/footer";
 import { useChoiceStore } from "./lib/store";
-import { Chosen, winningChosen } from "./lib/chosen";
+import { type Chosen, winningChosen } from "./lib/chosen";
 import { toast } from "sonner";
 import React from "react";
 import { sendChosen } from "./lib/email";
