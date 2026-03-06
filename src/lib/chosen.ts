@@ -10,7 +10,7 @@ export type Choice = {
   i: number;
 };
 
-export const defaultChoice: Choice = {
+export const getDefaultChoice = (): Choice => ({
   a: 0,
   b: 0,
   c: 0,
@@ -20,7 +20,11 @@ export const defaultChoice: Choice = {
   g: 0,
   h: 0,
   i: 0,
-};
+});
+
+// a b c
+// d e f
+// g h i
 
 export const isWinningChoice = (chosen: Choice): boolean => {
   const { a, b, c, d, e, f, g, h, i } = chosen;

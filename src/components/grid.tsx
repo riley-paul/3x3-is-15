@@ -9,7 +9,7 @@ const Grid: React.FC = () => {
   return (
     <section
       id="game-grid"
-      className="bg-card grid aspect-square w-52 grid-cols-[repeat(4,1fr)] gap-4 rounded-md p-2"
+      className="bg-card grid aspect-square w-52 grid-cols-[repeat(4,1fr)] gap-4 rounded-md p-2 shadow"
     >
       <Pocket id="a" />
       <Pocket id="b" />

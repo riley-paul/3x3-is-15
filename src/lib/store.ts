@@ -1,11 +1,11 @@
-import { type Choice, defaultChoice, isWinningChoice } from "./chosen";
+import { type Choice, getDefaultChoice, isWinningChoice } from "./chosen";
 
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 
 export const choiceAtom = atomWithStorage<Choice>(
   "choice",
-  defaultChoice,
+  getDefaultChoice(),
   undefined,
   { getOnInit: true },
 );
@@ -21,7 +21,7 @@ export const resetChoiceAtom = atom(null, (get, set) => {
     set(choiceAtom, currentChoice);
   };
 
-  set(choiceAtom, defaultChoice);
+  set(choiceAtom, getDefaultChoice());
   return undo;
 });
 

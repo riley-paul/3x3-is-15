@@ -21,6 +21,7 @@ import {
   setChoiceAtom,
   wonAtom,
 } from "./lib/store";
+import { Toaster } from "./components/ui/sonner";
 
 function App() {
   const mouseSensor = useSensor(MouseSensor);
@@ -48,6 +49,7 @@ function App() {
       sendChosen(chosen);
       toast("You won!", {
         id: "win",
+        duration: Infinity,
         action: {
           label: "Play again",
           onClick: () => {
@@ -67,6 +69,7 @@ function App() {
         <Options />
         <Footer />
       </main>
+      <Toaster />
     </DndContext>
   );
 }

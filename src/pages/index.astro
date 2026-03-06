@@ -1,5 +1,5 @@
 ---
-import '@fontsource/bungee';
+import "@fontsource/bungee";
 import "@/global.css";
 import App from "@/main";
 ---
@@ -11,14 +11,10 @@ import App from "@/main";
     <link rel="icon" type="image/svg+xml" href="/equal.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>3 x 3 = 15</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bungee&display=swap"
-      rel="stylesheet"
-    />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
   </head>
   <body>
-    <App client:load />
+    <App client:only="react" />
   </body>
 </html>
