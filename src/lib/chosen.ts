@@ -22,7 +22,7 @@ export const defaultChosen: Chosen = {
   i: 0,
 };
 
-export const winningChosen = (chosen: Chosen): boolean => {
+export const isWinningChoice = (chosen: Chosen): boolean => {
   const { a, b, c, d, e, f, g, h, i } = chosen;
   return (
     a + b + c === 15 &&

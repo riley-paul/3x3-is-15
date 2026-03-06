@@ -11,7 +11,7 @@ import {
 } from "@dnd-kit/core";
 import Footer from "./components/footer";
 import { useChoiceStore } from "./lib/store";
-import { type Chosen, winningChosen } from "./lib/chosen";
+import { type Chosen, isWinningChoice } from "./lib/chosen";
 import { toast } from "sonner";
 import React from "react";
 import { sendChosen } from "./lib/email";
@@ -25,7 +25,7 @@ function App() {
 
   const { setChoice, won, chosen, reset } = useChoiceStore((state) => ({
     setChoice: state.setChoice,
-    won: winningChosen(state.chosen),
+    won: isWinningChoice(state.chosen),
     reset: state.reset,
     chosen: state.chosen,
   }));
@@ -40,7 +40,6 @@ function App() {
       sendChosen(chosen);
       toast("You won!", {
         id: "win",
-        duration: Infinity,
         action: {
           label: "Play again",
           onClick: () => {
@@ -54,8 +53,8 @@ function App() {
 
   return (
     <DndContext onDragEnd={handleDragEnd} sensors={sensors}>
-      <main className="flex flex-col items-center gap-4 mx-auto h-full py-4 max-w-min">
-        <h1 className="text-4xl text-primary font-bold">3 x 3 = 15</h1>
+      <main className="mx-auto flex h-full max-w-min flex-col items-center gap-4 py-4">
+        <h1 className="text-primary text-4xl font-bold">3 x 3 = 15</h1>
         <Grid />
         <Options />
         <Footer />
