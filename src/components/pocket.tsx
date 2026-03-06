@@ -3,8 +3,9 @@ import React from "react";
 import { Button, buttonVariants } from "./ui/button";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { type Choice } from "@/lib/chosen";
-import { useChoiceStore } from "@/lib/store";
 import { CSS } from "@dnd-kit/utilities";
+import { useAtom } from "jotai";
+import { choiceAtom, setChoiceAtom } from "@/lib/store";
 
 interface Props {
   id: keyof Choice;
@@ -13,8 +14,10 @@ interface Props {
 const Pocket: React.FC<Props> = (props) => {
   const { id } = props;
 
-  const setChoice = useChoiceStore((state) => state.setChoice);
-  const value = useChoiceStore((state) => state.chosen[id]);
+  const [, setChoice] = useAtom(setChoiceAtom);
+  const [choice] = useAtom(choiceAtom);
+
+  const value = choice[id];
 
   const { setNodeRef: dropRef, isOver } = useDroppable({ id });
   const {
@@ -32,8 +35,8 @@ const Pocket: React.FC<Props> = (props) => {
       ref={dropRef}
       className={cn(
         buttonVariants({ variant: "outline" }),
-        "rounded-full h-10 w-10 text-xl",
-        isOver && "border-primary"
+        "h-10 w-10 rounded-full text-xl",
+        isOver && "border-primary",
       )}
     >
       {value > 0 && (
@@ -42,10 +45,10 @@ const Pocket: React.FC<Props> = (props) => {
           style={style}
           {...attributes}
           {...listeners}
-          onDoubleClick={() => setChoice(id, 0)}
+          onDoubleClick={() => setChoice({ key: id, value: 0 })}
           className={cn(
-            "rounded-full h-10 w-10 text-xl",
-            isOver && "bg-secondary"
+            "h-10 w-10 rounded-full text-xl",
+            isOver && "bg-secondary",
           )}
         >
           {value > 0 ? value : null}

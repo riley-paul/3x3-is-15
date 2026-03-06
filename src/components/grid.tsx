@@ -1,14 +1,15 @@
 import React from "react";
 import Pocket from "./pocket";
 import Sum from "./sum";
-import { useChoiceStore } from "@/lib/store";
+import { useAtom } from "jotai";
+import { choiceAtom } from "@/lib/store";
 
 const Grid: React.FC = () => {
-  const chosen = useChoiceStore((state) => state.chosen);
+  const [chosen] = useAtom(choiceAtom);
   return (
     <section
       id="game-grid"
-      className="grid grid-cols-[repeat(4,1fr)] aspect-square w-[13rem] gap-4 bg-card p-2 rounded-md"
+      className="bg-card grid aspect-square w-52 grid-cols-[repeat(4,1fr)] gap-4 rounded-md p-2"
     >
       <Pocket id="a" />
       <Pocket id="b" />
